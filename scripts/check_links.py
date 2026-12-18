@@ -9,7 +9,6 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
-from typing import List, Set
 
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 _FENCE = re.compile(r"```.*?```", re.S)
@@ -33,13 +32,13 @@ def _slug(heading: str) -> str:
     return heading.replace(" ", "-")
 
 
-def _anchors(path: Path) -> Set[str]:
+def _anchors(path: Path) -> set[str]:
     return {_slug(h) for h in _HEADING.findall(_strip_code(path.read_text(encoding="utf-8")))}
 
 
-def check(root: Path) -> List[str]:
+def check(root: Path) -> list[str]:
     """Return one error string per broken link under root (empty list = all good)."""
-    errors: List[str] = []
+    errors: list[str] = []
     for md in sorted(root.rglob("*.md")):
         if _SKIP_DIRS & set(md.relative_to(root).parts):
             continue

@@ -19,10 +19,10 @@ from __future__ import annotations
 
 import random
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
-from typing import Callable, Dict, Optional, Tuple, Union
 
 
 class Difficulty(str, Enum):
@@ -33,7 +33,7 @@ class Difficulty(str, Enum):
     HARD = "hard"
 
     @classmethod
-    def coerce(cls, value: Union[str, "Difficulty"]) -> "Difficulty":
+    def coerce(cls, value: str | Difficulty) -> Difficulty:
         """Accept a Difficulty or its string name; raise a helpful ValueError otherwise."""
         try:
             return cls(value)
@@ -43,7 +43,7 @@ class Difficulty(str, Enum):
 
 
 # (low, high) range for the numbers used in a problem at each difficulty.
-_RANGES: Dict[Difficulty, Tuple[int, int]] = {
+_RANGES: dict[Difficulty, tuple[int, int]] = {
     Difficulty.EASY: (1, 10),
     Difficulty.MEDIUM: (-15, 15),
     Difficulty.HARD: (-25, 25),
@@ -54,7 +54,7 @@ _FRACTION_RE = re.compile(r"([+-]?\d+)\s*/\s*(\d+)")
 _DECIMAL_RE = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)")
 
 
-def _parse_answer(raw: object) -> Optional[Fraction]:
+def _parse_answer(raw: object) -> Fraction | None:
     """Turn a learner answer into an exact Fraction, or None if it is not a number.
 
     Strings are parsed exactly ("1/2", "1 / 2", "0.5"); "0.33333" is the rational
@@ -86,7 +86,7 @@ class Problem:
     topic: str
     difficulty: Difficulty
     explanation: str = ""
-    steps: Tuple[str, ...] = ()
+    steps: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         # frozen dataclass: object.__setattr__ normalises the inputs once, at construction.
@@ -165,7 +165,7 @@ def _lhs(coef: int, const: int) -> str:
 
 
 def generate_arithmetic(
-    difficulty: Union[str, Difficulty] = Difficulty.EASY, seed: Optional[int] = None
+    difficulty: str | Difficulty = Difficulty.EASY, seed: int | None = None
 ) -> Problem:
     """Order-of-operations integer arithmetic (Foundations topic)."""
     diff = Difficulty.coerce(difficulty)
@@ -174,7 +174,7 @@ def generate_arithmetic(
     a = _rand_nonzero(rng, low, high)
     b = _rand_nonzero(rng, low, high)
     c = _rand_nonzero(rng, 1, 5)
-    steps: Tuple[str, ...]
+    steps: tuple[str, ...]
 
     if diff is Difficulty.EASY:
         prod = b * c
@@ -217,8 +217,8 @@ def generate_arithmetic(
 
 
 def generate_linear_equation(
-    difficulty: Union[str, Difficulty] = Difficulty.EASY,
-    seed: Optional[int] = None,
+    difficulty: str | Difficulty = Difficulty.EASY,
+    seed: int | None = None,
     avoid_zero: bool = False,
 ) -> Problem:
     """A solvable equation ax + b = cx + d with an integer answer (Linear Equations topic).
@@ -265,7 +265,7 @@ def generate_linear_equation(
     return Problem(prompt, Fraction(x), "linear-equations", diff, explanation, tuple(steps))
 
 
-TOPIC_GENERATORS: Dict[str, Callable[..., Problem]] = {
+TOPIC_GENERATORS: dict[str, Callable[..., Problem]] = {
     "foundations": generate_arithmetic,
     "linear-equations": generate_linear_equation,
 }
@@ -273,8 +273,8 @@ TOPIC_GENERATORS: Dict[str, Callable[..., Problem]] = {
 
 def generate(
     topic: str,
-    difficulty: Union[str, Difficulty] = Difficulty.EASY,
-    seed: Optional[int] = None,
+    difficulty: str | Difficulty = Difficulty.EASY,
+    seed: int | None = None,
 ) -> Problem:
     """Generate a problem for a registered topic. Raises ValueError for unknown topics."""
     if topic not in TOPIC_GENERATORS:

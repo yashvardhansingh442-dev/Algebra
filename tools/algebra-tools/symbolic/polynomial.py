@@ -1,6 +1,5 @@
 
 from fractions import Fraction
-from typing import List
 
 
 class Polynomial:

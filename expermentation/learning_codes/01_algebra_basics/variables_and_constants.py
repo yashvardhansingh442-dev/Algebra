@@ -1,4 +1,3 @@
-
 # Variable = A container that stores a value.
 # Constant = A value that should remain fixed.
 

@@ -1,4 +1,3 @@
-
 # Variable
 x = 2
 
