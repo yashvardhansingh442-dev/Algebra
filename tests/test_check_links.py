@@ -1,4 +1,5 @@
 """Tests for tools/check_links.py: it must pass good links and reject every kind of bad one."""
+
 from pathlib import Path
 
 from check_links import check
@@ -11,7 +12,11 @@ def _write(root: Path, name: str, text: str) -> None:
 
 
 def test_valid_file_folder_and_anchor_links_pass(tmp_path):
-    _write(tmp_path, "README.md", "# Title\n## What's inside\n[a](docs/a.md) [d](docs) [s](#whats-inside)\n")
+    _write(
+        tmp_path,
+        "README.md",
+        "# Title\n## What's inside\n[a](docs/a.md) [d](docs) [s](#whats-inside)\n",
+    )
     _write(tmp_path, "docs/a.md", "# A\n[back](../README.md#title)\n")
     assert check(tmp_path) == []
 
@@ -40,7 +45,9 @@ def test_links_inside_code_are_ignored(tmp_path):
 
 
 def test_external_and_github_relative_links_are_not_checked(tmp_path):
-    _write(tmp_path, "README.md", "[w](https://example.com/x) [m](mailto:a@b.c) [i](../../issues)\n")
+    _write(
+        tmp_path, "README.md", "[w](https://example.com/x) [m](mailto:a@b.c) [i](../../issues)\n"
+    )
     assert check(tmp_path) == []
 
 

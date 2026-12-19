@@ -6,6 +6,7 @@ Examples:
     python -m algebra_tools --topic foundations --difficulty easy --count 5
     python -m algebra_tools --topic linear-equations --difficulty hard --count 10
 """
+
 from __future__ import annotations
 
 import argparse

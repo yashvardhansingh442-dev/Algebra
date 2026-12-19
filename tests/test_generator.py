@@ -3,6 +3,7 @@ Tests for algebra_tools.generator.
 
 Run with:  pytest tests/
 """
+
 import random as random_module
 from dataclasses import FrozenInstanceError
 from fractions import Fraction
@@ -47,11 +48,15 @@ class TestProblem:
         assert p.answer_display() == "7"
 
     def test_answer_display_fraction(self):
-        p = Problem(prompt="x = ?", answer=Fraction(12, 5), topic="test", difficulty=Difficulty.EASY)
+        p = Problem(
+            prompt="x = ?", answer=Fraction(12, 5), topic="test", difficulty=Difficulty.EASY
+        )
         assert p.answer_display() == "12/5"
 
     def test_str_returns_prompt(self):
-        p = Problem(prompt="3x + 4 = 10", answer=Fraction(2), topic="test", difficulty=Difficulty.EASY)
+        p = Problem(
+            prompt="3x + 4 = 10", answer=Fraction(2), topic="test", difficulty=Difficulty.EASY
+        )
         assert str(p) == "3x + 4 = 10"
 
     def test_problem_is_immutable(self):
@@ -60,13 +65,23 @@ class TestProblem:
             p.answer = Fraction(999)
 
     def test_solution_text_falls_back_to_explanation_when_no_steps(self):
-        p = Problem(prompt="x = ?", answer=Fraction(5), topic="test", difficulty=Difficulty.EASY,
-                    explanation="some explanation")
+        p = Problem(
+            prompt="x = ?",
+            answer=Fraction(5),
+            topic="test",
+            difficulty=Difficulty.EASY,
+            explanation="some explanation",
+        )
         assert p.solution_text() == "some explanation"
 
     def test_solution_text_uses_steps_when_present(self):
-        p = Problem(prompt="x = ?", answer=Fraction(5), topic="test", difficulty=Difficulty.EASY,
-                    steps=["step 1", "step 2"])
+        p = Problem(
+            prompt="x = ?",
+            answer=Fraction(5),
+            topic="test",
+            difficulty=Difficulty.EASY,
+            steps=["step 1", "step 2"],
+        )
         assert p.solution_text() == "step 1\nstep 2"
 
 
@@ -131,7 +146,9 @@ class TestGenerateLinearEquation:
                 generate_linear_equation(difficulty=difficulty, seed=s).prompt.startswith("-")
                 for s in range(100)
             )
-            assert saw_negative, f"expected at least one negative leading coefficient at {difficulty}"
+            assert saw_negative, (
+                f"expected at least one negative leading coefficient at {difficulty}"
+            )
 
     def test_no_stray_plus_sign_after_equals(self):
         """Regression test for the '5x + 8 = + 8x - 1' formatting bug."""
