@@ -1,6 +1,6 @@
 # Algebra 🧮
 
-![Algebra: learn, practice and build, shown with books, a quiz robot and building blocks](docs/assets/banner.png)
+![Algebra: learn, practice and build, shown with books, a quiz robot and building blocks](docs/assets/banner.svg)
 
 [![CI](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml/badge.svg)](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -176,6 +176,8 @@ The design rules are short:
 
 ## Find your way around
 
+![What is inside: curriculum for lessons, src for the quiz, tools for early ideas](docs/assets/inside.svg)
+
 ```text
 Algebra/
 ├── curriculum/            the course
@@ -261,3 +263,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Put one idea in each pull request
 ---
 
 Now type `algebra`. `x` is waiting. 🕵️
+
+![x is waiting. Now go solve it.](docs/assets/footer.svg)
