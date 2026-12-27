@@ -43,7 +43,7 @@ the old version know what to re-check.
 
 ## Checklist for everyone
 
-- [ ] I read [`CONTRIBUTING.md`](../CONTRIBUTING.md) and agree to follow the [Code of Conduct](../CODE_OF_CONDUCT.md)
+- [ ] I read [`CONTRIBUTING.md`](../CONTRIBUTING.md) and agree to follow the [Code of Conduct](../code-of-conduct.md)
 - [ ] This PR does one thing; unrelated changes are in separate PRs
 - [ ] I added an entry under `[Unreleased]` in [`CHANGELOG.md`](../CHANGELOG.md) (math corrections go under **Fixed**)
 - [ ] I did not copy copyrighted textbook text, exam questions, or solution manuals
@@ -69,7 +69,7 @@ the old version know what to re-check.
   - [ ] numeric cross-check for any new rewrite rule
 - [ ] Public functions are type-annotated and `mypy --strict` passes
 - [ ] The CLI still contains no algebra logic; new features live in the package and are callable as plain Python
-- [ ] [`ARCHITECTURE.md`](../docs/ARCHITECTURE.md) and [`ROADMAP.md`](../docs/ROADMAP.md) status markers are updated if a phase or module changed state
+- [ ] [`Architecture.md`](../docs/Architecture.md) and [`ROADMAP.md`](../docs/ROADMAP.md) status markers are updated if a phase or module changed state
 
 ## Notes for the reviewer
 

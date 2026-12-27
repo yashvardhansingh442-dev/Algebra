@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap lays out where **ALGEBRA-** is going and in what order. For *how* the pieces fit together, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+This roadmap lays out where **ALGEBRA-** is going and in what order. For *how* the pieces fit together, see [`Architecture.md`](Architecture.md).
 
 **Status legend:** ✅ done · 🚧 in progress · 📋 planned · 💡 idea (not committed)
 
@@ -64,7 +64,7 @@ Phases are sequential: each one depends on the one before it. Phase 3 is the lar
 
 **Exit criteria**
 
-- Repo layout matches `ARCHITECTURE.md` section 2
+- Repo layout matches `Architecture.md` section 2
 - CI is green on the default branch
 - `scripts/check_links.py` (or a manual pass) finds zero broken links
 - The CLI runs the practice generator end to end
@@ -156,7 +156,7 @@ This is the biggest phase, so it is broken into milestones. Each milestone is sh
 - [ ] Add a pre-commit config
 - [ ] Add a coverage floor in CI (start at 80%, raise over time)
 - [ ] Add the link checker to CI
-- [ ] Finalize `ARCHITECTURE.md` and flip every status marker to match reality
+- [ ] Finalize `Architecture.md` and flip every status marker to match reality
 - [ ] Add issue and PR templates
 - [ ] Write `CHANGELOG.md` and tag a first release (`v0.1.0`)
 
@@ -164,7 +164,7 @@ This is the biggest phase, so it is broken into milestones. Each milestone is sh
 
 - CI enforces lint, types, tests, coverage, and links
 - A new contributor can add a topic or a rewrite rule using only the docs
-- `ARCHITECTURE.md` matches the code
+- `Architecture.md` matches the code
 
 ---
 
