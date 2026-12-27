@@ -1,322 +1,261 @@
-# ALGEBRA-
+# Algebra 🧮
 
-[![CI](https://github.com/yashvardhansingh442-dev/ALGEBRA-/actions/workflows/ci.yml/badge.svg)](https://github.com/yashvardhansingh442-dev/ALGEBRA-/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
-![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+[![CI](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml/badge.svg)](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-A free algebra curriculum, a practice generator with **exact** answer checking, and (in progress) a from-scratch exact-math engine. It is the first module of a larger long-term project, and every later math topic is meant to build on it.
+Learn algebra. Then let your terminal test you.
 
-> **Status:** early stage. The curriculum (modules 01-06), the practice generator for two topics, and the link checker are done and tested. The symbolic engine is **planned, not built yet**. See the [Roadmap](#roadmap) and [Known limits](#known-limits).
+This repository has three parts:
+
+1. **A course.** Six modules in plain language.
+2. **A quiz.** Random problems, exact answers, and the solution steps.
+3. **A future engine.** It will do symbolic math. It does not exist yet.
+
+The quiz does not use floats to check your typed answers. It uses exact fractions.
 
 ## Contents
 
-- [At a glance](#at-a-glance)
-- [How the pieces fit together](#how-the-pieces-fit-together)
-- [Quick start](#quick-start)
-- [Repo layout](#repo-layout)
-- [Curriculum](#curriculum)
-- [Practice tools](#practice-tools)
-- [Generator statistics](#generator-statistics)
-- [Tests and CI](#tests-and-ci)
-- [Design rules](#design-rules)
+- [Start in one minute](#start-in-one-minute)
+- [Play the quiz](#play-the-quiz)
+- [Take the course](#take-the-course)
+- [Use the code](#use-the-code)
+- [How it works](#how-it-works)
+- [Find your way around](#find-your-way-around)
+- [Develop](#develop)
+- [Fix problems](#fix-problems)
+- [Know the limits](#know-the-limits)
 - [Roadmap](#roadmap)
-- [Known limits](#known-limits)
-- [Contributing](#contributing)
-- [License](#license)
+- [Contribute](#contribute)
 
-## At a glance
+## Start in one minute
 
-| Metric | Value |
-|---|---|
-| Curriculum modules | 6 (foundations to factoring) |
-| Curriculum text | about 11,600 words across 30 files |
-| Worked examples | 30 (5 per module) |
-| Practice problems with full solutions | 90 (15 per module: 5 easy, 5 medium, 5 hard) |
-| Generator topics | 2 of 6 (foundations, linear equations) |
-| Python source | 412 lines across 4 files (generator 282, link checker 69, CLI 57, entry point 4) |
-| Tests | 124 (117 generator, 7 link checker) |
-| Runtime dependencies | 0 (standard library only) |
-| Static checks | `ruff` and `mypy --strict` |
+You need Python 3.10 or newer, and Git.
 
-| Part | What it is | Status |
-|---|---|---|
-| Curriculum | Six plain-language modules, five files each | Written, being refined |
-| Generator and CLI | Random problems with step-by-step working and exact checking | Done for 2 topics |
-| Link checker | Verifies every relative Markdown link and `#anchor` | Done, runs in CI |
-| Symbolic engine | Expand, factor and solve exactly, with no SymPy | Planned |
-| Optimization example | A constrained problem solved with the engine | Planned |
-
-## How the pieces fit together
-
-```mermaid
-flowchart LR
-    subgraph Learn["Learn"]
-        C["curriculum/<br/>6 modules, 90 problems"]
-    end
-    subgraph Drill["Drill"]
-        G["generator.py<br/>problems built answer-first"]
-        CLI["cli.py<br/>terminal quiz"]
-    end
-    subgraph Verify["Verify"]
-        T["tests/<br/>124 tests"]
-        L["check_links.py<br/>links and anchors"]
-        CI["GitHub Actions<br/>py 3.9, 3.11, 3.12"]
-    end
-    S["symbolic engine<br/>(planned)"]
-    C -->|"practice"| CLI
-    G --> CLI
-    G --> T
-    L --> CI
-    T --> CI
-    G -.->|"validated by"| S
-    S -.->|"feeds later topics"| N["geometry, calculus,<br/>linear algebra"]
-```
-
-Solid arrows exist today. Dashed arrows are planned.
-
-## Quick start
-
-Needs Python 3.9 or newer.
+1. Get the code.
 
 ```bash
-git clone https://github.com/yashvardhansingh442-dev/ALGEBRA-.git
-cd ALGEBRA-
-pip install -e ".[dev]"      # installs the package, the `algebra` command, pytest, ruff, mypy
-algebra --topic linear-equations --difficulty medium --count 5
-python -m pytest -q
+git clone https://github.com/yashvardhansingh442-dev/Algebra.git
+cd Algebra
 ```
 
-To quiz yourself without installing, run `PYTHONPATH=src python -m algebra_tools` from the repo root.
-
-## Repo layout
-
-```
-ALGEBRA-/
-├── curriculum/              the written course, one folder per module
-│   ├── 01-foundations/
-│   ├── 02-linear-equations/
-│   ├── 03-inequalities/
-│   ├── 04-functions/
-│   ├── 05-polynomials/
-│   └── 06-factoring/
-├── src/
-│   └── algebra_tools/       importable package
-│       ├── generator.py     problem generation and exact answer checking
-│       ├── cli.py           terminal quiz
-│       └── __main__.py      enables `python -m algebra_tools`
-├── scripts/
-│   └── check_links.py       Markdown link checker
-├── tests/                   pytest suite
-├── docs/
-│   └── generator.md         library usage and how to add a topic
-├── .github/workflows/
-│   └── ci.yml               lint, type check, tests, link check
-├── pyproject.toml
-├── CONTRIBUTING.md
-└── LICENSE
-```
-
-## Curriculum
-
-Each module has the same five files:
-
-| File | Purpose |
-|---|---|
-| `README.md` | The concept, explained in plain language |
-| `worked-examples.md` | 5 fully worked examples |
-| `practice-problems.md` | 15 problems, easy to hard |
-| `solutions.md` | Step-by-step solutions for all 15 |
-| `common-mistakes.md` | The errors learners actually make, and why |
-
-| # | Module | You learn | Words |
-|---|---|---|---|
-| 01 | [Foundations](curriculum/01-foundations/README.md) | Negative numbers, order of operations, what a variable is | 1,643 |
-| 02 | [Linear Equations](curriculum/02-linear-equations/README.md) | Isolating x, variables on both sides, special cases | 1,920 |
-| 03 | [Inequalities](curriculum/03-inequalities/README.md) | The sign-flip rule, number lines, compound inequalities | 1,771 |
-| 04 | [Functions](curriculum/04-functions/README.md) | `f(x)` notation, domain, range, composition preview | 1,843 |
-| 05 | [Polynomials](curriculum/05-polynomials/README.md) | Degree, adding, multiplying, FOIL | 2,244 |
-| 06 | [Factoring](curriculum/06-factoring/README.md) | GCF, trinomials, difference of squares, a full checklist | 2,201 |
-
-```mermaid
-xychart-beta
-    title "Curriculum words per module"
-    x-axis ["01 Found.", "02 Linear", "03 Ineq.", "04 Func.", "05 Poly.", "06 Factor."]
-    y-axis "Words" 0 --> 2500
-    bar [1643, 1920, 1771, 1843, 2244, 2201]
-```
-
-Later modules are longer: the course gets denser as the algebra gets harder.
-
-```mermaid
-pie showData title Where the curriculum words go
-    "Concept READMEs" : 3529
-    "Solutions" : 2486
-    "Common mistakes" : 2408
-    "Worked examples" : 2033
-    "Practice problems" : 1166
-```
-
-**How to study a module**
-
-```mermaid
-flowchart LR
-    A["Read the README"] --> B["Work the examples<br/>with a pencil"]
-    B --> C["Read common mistakes"]
-    C --> D["Do the practice<br/>problems blind"]
-    D --> E["Check solutions"]
-    E --> F["Drill with the CLI"]
-    F -->|"missed some"| A
-```
-
-## Practice tools
-
-**Terminal quiz**
+2. Make a virtual environment. This keeps the project packages in one place.
 
 ```bash
-algebra --topic foundations --difficulty easy --count 5
-# or, without the installed command:
-python -m algebra_tools --topic foundations --difficulty easy --count 5
+python -m venv .venv
 ```
 
-| Flag | Values | Default |
+3. Activate the environment. Use the command for your system.
+
+```powershell
+.venv\Scripts\Activate.ps1        # Windows PowerShell
+```
+
+```bash
+source .venv/bin/activate         # macOS or Linux
+```
+
+4. Install the project.
+
+```bash
+python -m pip install -e .
+```
+
+5. Start the quiz.
+
+```bash
+algebra
+```
+
+## Play the quiz
+
+A round looks like this:
+
+```text
+Q1. Solve: 6 + 6 × 2
+Your answer (or 'q' to quit): 24
+❌ Not quite. Correct answer: 18
+   Working:
+     Multiplication comes before addition: 6 × 2 = 12
+     Now add: 6 + 12 = 18
+```
+
+You added first. Everybody does it one time. 😄
+
+Select your topic and level:
+
+```bash
+algebra --topic linear-equations --difficulty hard --count 10
+```
+
+| Option | Values | Default |
 |---|---|---|
 | `--topic` | `foundations`, `linear-equations` | `foundations` |
 | `--difficulty` | `easy`, `medium`, `hard` | `easy` |
 | `--count` | 1 or more | `5` |
 
-Answers can be integers, decimals or fractions (`3/4`, `1 / 2`). Checking is exact: `0.33333` is not accepted for 1/3. Type `q` to quit; the score counts only the problems you attempted.
+**Answers.** Type a whole number, a decimal, or a fraction such as `3/4`.
 
-**As a library**
+**Exact means exact.** `0.33333` is not equal to `1/3`. Type `1/3`.
+
+**Stop.** Type `q`. The score counts only the problems that you answered.
+
+> **Challenge:** get 10 out of 10 on `hard` linear equations. No calculator.
+
+## Take the course
+
+| # | Module | You learn |
+|---|---|---|
+| 01 | [Foundations](curriculum/01-foundations/README.md) | Negative numbers, order of operations, variables |
+| 02 | [Linear Equations](curriculum/02-linear-equations/README.md) | How to get `x` alone |
+| 03 | [Inequalities](curriculum/03-inequalities/README.md) | When to flip the sign |
+| 04 | [Functions](curriculum/04-functions/README.md) | `f(x)`, domain, range |
+| 05 | [Polynomials](curriculum/05-polynomials/README.md) | How to add and multiply them |
+| 06 | [Factoring](curriculum/06-factoring/README.md) | How to break them into parts |
+
+Each module has five files:
+
+| File | Contents |
+|---|---|
+| `README.md` | The idea |
+| `worked-examples.md` | 5 solved examples |
+| `practice-problems.md` | 15 problems, easy to hard |
+| `solutions.md` | The solutions, with steps |
+| `common-mistakes.md` | The traps |
+
+Follow this loop:
+
+1. Read the idea.
+2. Do the examples with a pencil.
+3. Read the traps.
+4. Solve the problems. Do not look at the solutions.
+5. Check your work.
+
+## Use the code
 
 ```python
-from algebra_tools.generator import generate, Difficulty
+from algebra_tools.generator import generate
 
-problem = generate("linear-equations", difficulty=Difficulty.HARD, seed=42)
-print(problem.prompt)  # the equation as text
-print(problem.check("15"))  # True or False
-print(problem.answer_display())  # "15", or a fraction like "-3/4"
-print(problem.solution_text())  # step-by-step working
+problem = generate("linear-equations", difficulty="medium", seed=42)
+
+print(problem.prompt)  # the equation
+print(problem.check("3/4"))  # True or False
+print(problem.answer_display())  # the correct answer
+print(problem.solution_text())  # the steps
 ```
 
-A `seed` makes output reproducible. The generator uses its own random instance and never touches your global random state. To add a topic, see [docs/generator.md](docs/generator.md).
+The same seed gives the same problem. This helps you find a bug again.
 
-**Why every problem is solvable**
+The generator has its own random object. It does not change the global random state.
 
-Problems are built backwards. For a linear equation the generator picks the answer `x` first, then solves for the constants of `ax + b = cx + d`. The answer is known by construction, and `a` is forced to differ from `c` so the equation can never collapse to "no solution" or "infinitely many".
+To add a topic, read [docs/generator.md](docs/generator.md).
+
+## How it works
+
+The generator builds each equation backwards. It selects the answer first.
 
 ```mermaid
 flowchart LR
-    X["pick x"] --> K["pick a, b, c<br/>with a != c"]
-    K --> D["solve for d:<br/>d = (a - c)x + b"]
-    D --> P["prompt:<br/>ax + b = cx + d"]
-    X --> A["answer = x<br/>(exact Fraction)"]
+    X["Select x"] --> K["Select a, b, c<br/>(a is not c)"]
+    K --> D["Calculate<br/>d = (a - c)x + b"]
+    D --> P["Show<br/>ax + b = cx + d"]
 ```
 
-## Generator statistics
+Thus, each linear equation has exactly one solution.
 
-Measured by generating 2,000 problems per topic and difficulty (seeds 0 to 1999) and counting distinct prompts:
+The design rules are short:
 
-| Topic | Difficulty | Distinct prompts in 2,000 seeds |
-|---|---|---|
-| Foundations | easy | 482 |
-| Foundations | medium | 1,871 |
-| Foundations | hard | 1,970 |
-| Linear equations | easy | 1,744 |
-| Linear equations | medium | 1,999 |
-| Linear equations | hard | 2,000 |
+- Use only the Python standard library at run time.
+- Use `Fraction` for answers.
+- Test the good input and the bad input.
+- Make the smallest correct change.
+- Do not claim more than the code can do.
 
-```mermaid
-xychart-beta
-    title "Distinct problems per 2,000 seeds"
-    x-axis ["Found. easy", "Found. med", "Found. hard", "Lin. easy", "Lin. med", "Lin. hard"]
-    y-axis "Distinct prompts" 0 --> 2000
-    bar [482, 1871, 1970, 1744, 1999, 2000]
+## Find your way around
+
+```text
+Algebra/
+├── curriculum/            the course
+├── src/algebra_tools/
+│   ├── generator.py       makes and checks problems
+│   ├── cli.py             runs the quiz
+│   └── __main__.py        runs "python -m algebra_tools"
+├── tests/                 129 tests
+├── scripts/               the link checker
+├── docs/                  design, roadmap, glossary
+├── tools/                 early polynomial prototype
+└── pyproject.toml         project settings
 ```
 
-Foundations easy has the smallest pool (small number ranges and one operation pattern), so expect repeats in a long session. Every other combination gives close to a fresh problem each time.
+## Develop
 
-## Tests and CI
+Install the developer tools:
 
 ```bash
-python -m pytest -q              # generator and link-checker tests
-python scripts/check_links.py    # every relative link and anchor in every .md file
-ruff check .                     # lint
-mypy                             # strict type check
+python -m pip install -e ".[dev]"
 ```
 
-| Test area | Tests |
+Run these checks before you push:
+
+```bash
+ruff check .                                      # code errors
+ruff format --check .                             # code style
+mypy                                              # types
+pytest --cov --hypothesis-profile=ci              # tests and coverage
+python scripts/check_links.py                     # Markdown links
+```
+
+GitHub Actions runs the same checks. It runs the tests on Python 3.10, 3.11, and 3.12.
+
+The tests must cover at least 80% of the package.
+
+## Fix problems
+
+| You see | Do this |
 |---|---|
-| Linear-equation generator (round-trips across seeds and difficulties) | 97 |
-| `Problem` and answer checking | 11 |
-| Link checker | 7 |
-| Arithmetic generator | 5 |
-| Dispatcher and difficulty validation | 4 |
-| **Total** | **124** |
+| `algebra` is not recognized | Activate the virtual environment. Then install the project. |
+| `No module named algebra_tools` | Run `python -m pip install -e .` in the project folder. |
+| PowerShell blocks `Activate.ps1` | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`. |
+| Git rejects your push | Run `git pull`. Then push again. |
 
-```mermaid
-pie showData title Tests by area
-    "Linear-equation generator" : 97
-    "Problem and answer checking" : 11
-    "Link checker" : 7
-    "Arithmetic generator" : 5
-    "Dispatcher and validation" : 4
-```
+## Know the limits
 
-[CI](.github/workflows/ci.yml) runs lint, type check, tests and the link check on every push and pull request, on Python 3.9, 3.11 and 3.12.
+No surprises. These are the limits today:
 
-The link checker is also a test, so a broken link in any `.md` file fails the build.
-
-## Design rules
-
-1. **Standard library only at runtime.** Dev tools (pytest, ruff, mypy) are allowed; shipped code has no dependencies.
-2. **Exact arithmetic.** Anything that is checked uses rational numbers (`Fraction`), never floats.
-3. **Every feature ships with two tests:** one that proves it works and one that proves it rejects bad input.
-4. **Smallest correct change.** Known limits are marked in the code as `shortcut: <limit>, <when to upgrade>`.
-5. **Honest claims.** This is exact-math infrastructure for learning, not a general-purpose computer algebra system.
+- The quiz has 2 topics. The course has 6 modules.
+- The quiz has no `--seed` option.
+- The symbolic engine does not exist.
+- The polynomial prototype has no tests.
+- An answer with thousands of digits causes a `ValueError`.
+- The link checker does not support links to repeated headings.
 
 ## Roadmap
 
 | Phase | Work | Status |
 |---|---|---|
-| 1 | Repair the existing code and content | Done |
-| 2 | Repo structure: `curriculum/`, `src/`, lowercase-hyphen names, CI at the repo root | Done |
-| 3 | Symbolic package: parser, expansion, factoring over the rationals, exact linear systems | Not started |
-| 4 | Optimization example: a constrained problem solved exactly with the engine | Not started |
-| 5 | Quality bar: engine-validated generator problems, `ARCHITECTURE.md`, more modules | Not started |
+| 1 | Repair the code and the course | ✅ Done |
+| 2 | Organize the repository | ✅ Done |
+| 3 | Build the symbolic engine | ⬜ Not started |
+| 4 | Solve an optimization example | ⬜ Not started |
+| 5 | Add modules and improve quality | ⬜ Not started |
 
-Overall: 2 of 5 phases complete.
+For the details, read the [roadmap](docs/ROADMAP.md).
 
-```mermaid
-flowchart LR
-    P1["1. Repair<br/>done"] --> P2["2. Structure<br/>done"]
-    P2 --> P3["3. Symbolic engine"]
-    P3 --> P4["4. Optimization example"]
-    P4 --> P5["5. Quality bar"]
-    P5 --> N["Geometry next"]
-    classDef done fill:#c8e6c9,stroke:#2e7d32,color:#000
-    classDef todo fill:#eeeeee,stroke:#9e9e9e,color:#000
-    class P1,P2 done
-    class P3,P4,P5,N todo
-```
+## Contribute
 
-Planned engine features: parsing, expansion, factoring, exact linear and small nonlinear systems, and complex numbers. Planned content: modules 07-11 (rational expressions, exponents and radicals, quadratics, systems, word problems).
+You can help, even on your first day:
 
-## Known limits
+- Correct a typo.
+- Solve a problem again and check the answer.
+- Add a practice problem.
 
-Stated plainly so nobody has to discover them:
-
-- The generator covers 2 of the 6 modules. Inequalities, functions, polynomials and factoring have no generator yet.
-- Float answers must equal the nearest double to the exact answer, so `0.3333333333333333` matches 1/3 but `0.33333` does not. This is deliberate and marked as a `shortcut` in `generator.py`.
-- The CLI has no `--seed` flag, so a quiz session cannot be replayed. The library supports seeds.
-- The link checker does not add the `-1` suffix GitHub uses for duplicate headings, so links to a second heading with the same name are not resolved correctly.
-- There is no symbolic engine yet. Nothing in this repo can simplify or factor an expression it was not given a closed-form recipe for.
-- Only the linear-equations solutions have been verified mechanically (every answer substituted back into its equation). The other five modules were checked by hand.
-
-## Contributing
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Easy starts: fix a typo, verify a solution by re-solving it, add practice problems. In short: accuracy over speed, plain language first, follow the template, one concept per PR.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Put one idea in each pull request.
 
 ## License
 
-[MIT](LICENSE), copyright 2026 Yash Vardhan Singh. This covers both the code and the written curriculum.
+[MIT](LICENSE). Copyright 2026 Yash Vardhan Singh.
+
+---
+
+Now type `algebra`. `x` is waiting. 🕵️
