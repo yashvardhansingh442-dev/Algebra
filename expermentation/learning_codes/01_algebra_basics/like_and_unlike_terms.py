@@ -13,7 +13,6 @@ power2 = int(input("Enter second power: "))
 
 # Check like and unlike terms
 if variable1 == variable2 and power1 == power2:
-
     # Add coefficients of like terms
     result = coefficient1 + coefficient2
 

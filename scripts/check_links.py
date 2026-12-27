@@ -4,6 +4,7 @@
 Usage:  python scripts/check_links.py [repo_root]      (default: current directory)
 Standard library only. Links inside code fences / inline code are ignored.
 """
+
 from __future__ import annotations
 
 import re

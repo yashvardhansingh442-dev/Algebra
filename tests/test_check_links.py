@@ -24,7 +24,8 @@ def test_valid_file_folder_and_anchor_links_pass(tmp_path):
 def test_missing_file_is_reported(tmp_path):
     _write(tmp_path, "README.md", "[x](nope.md)\n")
     errors = check(tmp_path)
-    assert len(errors) == 1 and "nope.md" in errors[0]
+    assert len(errors) == 1
+    assert "nope.md" in errors[0]
 
 
 def test_missing_folder_is_reported(tmp_path):
@@ -36,7 +37,8 @@ def test_broken_anchor_same_file_and_other_file(tmp_path):
     _write(tmp_path, "README.md", "# Real\n[bad](#fake) [bad2](a.md#fake) [ok](a.md#real-a)\n")
     _write(tmp_path, "a.md", "# Real A\n")
     errors = check(tmp_path)
-    assert len(errors) == 2 and all("fake" in e for e in errors)
+    assert len(errors) == 2
+    assert all("fake" in e for e in errors)
 
 
 def test_links_inside_code_are_ignored(tmp_path):

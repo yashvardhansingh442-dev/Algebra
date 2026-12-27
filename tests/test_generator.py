@@ -178,7 +178,7 @@ class TestGenerateLinearEquation:
         assert any(str(p.answer) in step or p.answer_display() in step for step in p.steps)
 
     def test_invalid_difficulty_raises(self):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="difficulty must be one of"):
             generate_linear_equation(difficulty="nightmare")
 
 
@@ -188,5 +188,5 @@ class TestGenerateDispatcher:
         assert problem.topic == "linear-equations"
 
     def test_unknown_topic_raises(self):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="Unknown topic"):
             generate("trigonometry", difficulty="easy")

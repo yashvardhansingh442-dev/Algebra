@@ -134,9 +134,10 @@ Transforms return a result **and** a trace:
 ```python
 @dataclass(frozen=True)
 class Step:
-    rule: str          # e.g. "combine like terms"
+    rule: str  # e.g. "combine like terms"
     before: Expr
     after: Expr
+
 
 @dataclass(frozen=True)
 class Result:

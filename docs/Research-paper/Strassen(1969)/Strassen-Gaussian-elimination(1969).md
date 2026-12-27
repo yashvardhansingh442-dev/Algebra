@@ -128,6 +128,7 @@ This is my own illustration (tested) of the paper's main formula and of Strassen
 
 ```python
 import numpy as np
+
 rng = np.random.default_rng(0)
 A, B = rng.integers(-5, 6, (2, 2)), rng.integers(-5, 6, (2, 2))
 m = n = p = 2
@@ -141,13 +142,35 @@ for i in range(m):
             sigma[i * p + k, a_idx * (n * p) + b_idx] = 1
 
 vecA, vecB = A.reshape(-1), B.reshape(-1)
-print(np.array_equal(sigma @ np.kron(vecA, vecB), (A @ B).reshape(-1)))   # True
+print(np.array_equal(sigma @ np.kron(vecA, vecB), (A @ B).reshape(-1)))  # True
 
 # --- Strassen as three matrices: vec C = W @ ((U vecA) * (V vecB)) ---
 # vec order: [11, 12, 21, 22]
-U = np.array([[1,0,0,1],[0,0,1,1],[1,0,0,0],[0,0,0,1],[1,1,0,0],[-1,0,1,0],[0,1,0,-1]])
-V = np.array([[1,0,0,1],[1,0,0,0],[0,1,0,-1],[-1,0,1,0],[0,0,0,1],[1,1,0,0],[0,0,1,1]])
-W = np.array([[1,0,0,1,-1,0,1],[0,0,1,0,1,0,0],[0,1,0,1,0,0,0],[1,-1,1,0,0,1,0]])
+U = np.array(
+    [
+        [1, 0, 0, 1],
+        [0, 0, 1, 1],
+        [1, 0, 0, 0],
+        [0, 0, 0, 1],
+        [1, 1, 0, 0],
+        [-1, 0, 1, 0],
+        [0, 1, 0, -1],
+    ]
+)
+V = np.array(
+    [
+        [1, 0, 0, 1],
+        [1, 0, 0, 0],
+        [0, 1, 0, -1],
+        [-1, 0, 1, 0],
+        [0, 0, 0, 1],
+        [1, 1, 0, 0],
+        [0, 0, 1, 1],
+    ]
+)
+W = np.array(
+    [[1, 0, 0, 1, -1, 0, 1], [0, 0, 1, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 0], [1, -1, 1, 0, 0, 1, 0]]
+)
 print(np.array_equal(W @ ((U @ vecA) * (V @ vecB)), (A @ B).reshape(-1)))  # True
 ```
 

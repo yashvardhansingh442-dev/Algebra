@@ -193,9 +193,9 @@ Answers can be integers, decimals or fractions (`3/4`, `1 / 2`). Checking is exa
 from algebra_tools.generator import generate, Difficulty
 
 problem = generate("linear-equations", difficulty=Difficulty.HARD, seed=42)
-print(problem.prompt)           # the equation as text
-print(problem.check("15"))      # True or False
-print(problem.answer_display()) # "15", or a fraction like "-3/4"
+print(problem.prompt)  # the equation as text
+print(problem.check("15"))  # True or False
+print(problem.answer_display())  # "15", or a fraction like "-3/4"
 print(problem.solution_text())  # step-by-step working
 ```
 

@@ -1,4 +1,3 @@
-
 from fractions import Fraction
 
 
@@ -44,9 +43,7 @@ class Polynomial:
 
     # Multiplication
     def __mul__(self, other):
-        result = [Fraction(0)] * (
-            len(self.coeffs) + len(other.coeffs) - 1
-        )
+        result = [Fraction(0)] * (len(self.coeffs) + len(other.coeffs) - 1)
 
         for i, a in enumerate(self.coeffs):
             for j, b in enumerate(other.coeffs):
@@ -73,10 +70,7 @@ class Polynomial:
         if self.degree <= 0:
             return Polynomial([0])
 
-        return Polynomial([
-            i * self.coeffs[i]
-            for i in range(1, len(self.coeffs))
-        ])
+        return Polynomial([i * self.coeffs[i] for i in range(1, len(self.coeffs))])
 
     # Indefinite integral (constant of integration = 0)
     def integrate(self):
@@ -96,9 +90,7 @@ class Polynomial:
         quotient = Polynomial([0])
 
         while remainder.degree >= divisor.degree:
-            coefficient = (
-                remainder.coeffs[-1] / divisor.coeffs[-1]
-            )
+            coefficient = remainder.coeffs[-1] / divisor.coeffs[-1]
 
             power = remainder.degree - divisor.degree
 
@@ -184,7 +176,6 @@ def lagrange_interpolation(points):
 
 # Demonstration
 if __name__ == "__main__":
-
     P = Polynomial([1, -2, 3])
     Q = Polynomial([2, 1])
 

@@ -24,10 +24,12 @@ For linear equations, the generator works **backwards**: it picks the answer `x`
 ```python
 from algebra_tools.generator import generate, Difficulty
 
-problem = generate("linear-equations", difficulty=Difficulty.HARD, seed=42)   # "hard" also works
-print(problem.prompt)           # the equation as text
-print(problem.check("10"))      # True or False (exact: "1 / 2" and "0.5" pass for 1/2, 0.33333 fails for 1/3)
-print(problem.answer_display()) # "10", or a fraction like "-3/4"
+problem = generate("linear-equations", difficulty=Difficulty.HARD, seed=42)  # "hard" also works
+print(problem.prompt)  # the equation as text
+print(
+    problem.check("10")
+)  # True or False (exact: "1 / 2" and "0.5" pass for 1/2, 0.33333 fails for 1/3)
+print(problem.answer_display())  # "10", or a fraction like "-3/4"
 print(problem.solution_text())  # step-by-step working
 ```
 

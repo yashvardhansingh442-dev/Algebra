@@ -132,33 +132,35 @@ This is my own illustration (tested) of two ideas from the paper: the braid rela
 ```python
 import numpy as np, sympy as sp
 
+
 # ---- 1. Temperley-Lieb 2x2 representation and the braid relation ----
 def tl_generators(t):
     tau = t / (1 + t) ** 2
     e1 = np.array([[1, 0], [0, 0]], dtype=complex)
     u = np.array([np.sqrt(tau), np.sqrt(1 - tau)], dtype=complex)
-    e2 = np.outer(u, u.conj())            # projection onto the unit vector u
+    e2 = np.outer(u, u.conj())  # projection onto the unit vector u
     return tau, e1, e2
+
 
 t = 0.37
 tau, e1, e2 = tl_generators(t)
 I = np.eye(2)
-print(np.allclose(e1 @ e2 @ e1, tau * e1))   # True: e1 e2 e1 = tau e1
-print(np.allclose(e2 @ e1 @ e2, tau * e2))   # True: e2 e1 e2 = tau e2
+print(np.allclose(e1 @ e2 @ e1, tau * e1))  # True: e1 e2 e1 = tau e1
+print(np.allclose(e2 @ e1 @ e2, tau * e2))  # True: e2 e1 e2 = tau e2
 
 g = lambda e: np.sqrt(t) * (t * e - (I - e))
 g1, g2 = g(e1), g(e2)
-print(np.allclose(g1 @ g2 @ g1, g2 @ g1 @ g2))   # True: braid relation holds
+print(np.allclose(g1 @ g2 @ g1, g2 @ g1 @ g2))  # True: braid relation holds
 
 # ---- 2. Skein relation: t^-1 V(L-) - t V(L+) = (sqrt t - 1/sqrt t) V(L0) ----
-s = sp.symbols('s', positive=True)   # s = sqrt(t)
+s = sp.symbols("s", positive=True)  # s = sqrt(t)
 T = s**2
-V_unknot  = 1
+V_unknot = 1
 V_trefoil = T + T**3 - T**4
-V_hopf    = -s - s**5
+V_hopf = -s - s**5
 lhs = V_trefoil / T - T * V_unknot
-rhs = (s - 1/s) * V_hopf
-print(sp.simplify(lhs - rhs) == 0)   # True
+rhs = (s - 1 / s) * V_hopf
+print(sp.simplify(lhs - rhs) == 0)  # True
 ```
 
 **Suggested exercises:**
