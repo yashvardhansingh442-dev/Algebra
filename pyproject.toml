@@ -64,10 +64,10 @@ algebra = "algebra_tools.cli:main"
 # Setuptools: package lives under tools/, not at the repo root
 # ---------------------------------------------------------------------------
 [tool.setuptools]
-package-dir = { "" = "tools" }
+package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
-where = ["tools"]
+where = ["src"]
 include = ["algebra_tools*"]
 
 [tool.setuptools.package-data]
@@ -79,7 +79,7 @@ algebra_tools = ["py.typed"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-src = ["tools", "tests"]
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = [
@@ -95,6 +95,7 @@ select = [
     "RUF",  # ruff-specific rules
     "PT",   # flake8-pytest-style
 ]
+allowed-confusables = ["×"]
 ignore = [
     "E501",  # line length is handled by the formatter
 ]
@@ -118,7 +119,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["tools/algebra_tools"]
+files = ["src/algebra_tools"]
 warn_unused_ignores = true
 warn_unreachable = true
 show_error_codes = true
@@ -133,6 +134,7 @@ disallow_untyped_defs = false
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "-ra --strict-markers --strict-config"
 markers = [
     "property: property-based tests (Hypothesis)",
