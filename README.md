@@ -1,5 +1,7 @@
 # Algebra 🧮
 
+![Pixel art: a developer with a laptop on a hill at dusk, a graph-paper planet, and a parabola of stars](docs/assets/banner.gif)
+
 [![CI](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml/badge.svg)](https://github.com/yashvardhansingh442-dev/Algebra/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
