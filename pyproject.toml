@@ -52,22 +52,18 @@ Homepage = "https://github.com/yashvardhansingh442-dev/ALGEBRA-"
 Repository = "https://github.com/yashvardhansingh442-dev/ALGEBRA-"
 Issues = "https://github.com/yashvardhansingh442-dev/ALGEBRA-/issues"
 
-# DECISION: the console command. This points at algebra_tools/cli.py INSIDE the
-# package, which is the standard way to get an installable `algebra` command.
-# ARCHITECTURE.md currently places cli.py at tools/cli.py; if you keep it there
-# you can only run it as `python -m tools.cli` from the repo root, and this
-# entry point should be removed. Pick one and make both docs agree.
+# The `algebra` command, defined in src/algebra_tools/cli.py.
 [project.scripts]
 algebra = "algebra_tools.cli:main"
 
 # ---------------------------------------------------------------------------
-# Setuptools: package lives under tools/, not at the repo root
+# Setuptools: package lives under src/
 # ---------------------------------------------------------------------------
 [tool.setuptools]
-package-dir = { "" = "tools" }
+package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
-where = ["tools"]
+where = ["src"]
 include = ["algebra_tools*"]
 
 [tool.setuptools.package-data]
@@ -79,7 +75,7 @@ algebra_tools = ["py.typed"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-src = ["tools", "tests"]
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = [
@@ -118,7 +114,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["tools/algebra_tools"]
+files = ["src/algebra_tools"]
 warn_unused_ignores = true
 warn_unreachable = true
 show_error_codes = true
@@ -133,6 +129,7 @@ disallow_untyped_defs = false
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "-ra --strict-markers --strict-config"
 markers = [
     "property: property-based tests (Hypothesis)",
